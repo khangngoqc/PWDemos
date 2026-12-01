@@ -53,3 +53,24 @@ test("Handling Dynamic Table", async ({ page }) => {
 
 
 });
+
+test.only("Handling Paginated Table", async ({ page }) => {
+
+    await page.goto("https://testautomationpractice.blogspot.com/");
+
+    const paginations: Locator[] = await page.locator("ul[class='pagination'] li a ").all();
+
+
+    for (const p of paginations) {
+        await p.click();
+        let rows: Locator[] = await page.locator("table[id='productTable'] tbody tr").all();
+        for (const row of rows) {
+            let text: String[] = await row.allInnerTexts();
+            //console.log("printed");
+            console.log(text.join("\t"));
+        }
+
+        await page.waitForTimeout(2000);
+    }
+
+})
